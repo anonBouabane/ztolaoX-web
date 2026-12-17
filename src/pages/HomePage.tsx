@@ -13,6 +13,7 @@ import { DEEPLINK_IDS } from '@/constants/links'
 import { ROUTES } from '@/constants/routes'
 import { useI18n, type TranslationKey } from '@/i18n'
 import { useRemoteList } from '@/hooks/useRemoteList'
+import { useUnreadNotifications } from '@/hooks/useUnreadNotifications'
 import { contentService } from '@/services/content.service'
 import { handleLinkClick } from '@/utils/open-link'
 
@@ -31,6 +32,7 @@ export function HomePage() {
   const { t } = useI18n()
   const showComingSoon = useComingSoon()
   const [selected, setSelected] = useState<Selected>(null)
+  const unreadCount = useUnreadNotifications()
   const promotions = useRemoteList(contentService.getPromotions)
   const links = useRemoteList(contentService.getDeepLinks)
   const pddLink = links.items.find((link) => link.id === DEEPLINK_IDS.PINDUODUO)
@@ -53,7 +55,7 @@ export function HomePage() {
 
   return (
     <>
-      <BrandHeader onNotificationClick={() => navigate(ROUTES.NOTIFICATIONS)} />
+      <BrandHeader notificationCount={unreadCount} onNotificationClick={() => navigate(ROUTES.NOTIFICATIONS)} />
       <TabScreen>
         <div className="mx-auto w-full max-w-xl px-4 pt-3.5 pb-7">
           <HeroBanner imageUrl={pddLink?.iconUrl} href={pddLink?.url} loading={links.loading} />

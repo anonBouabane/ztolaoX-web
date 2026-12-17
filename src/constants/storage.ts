@@ -4,6 +4,5 @@ export const STORAGE_KEYS = {
   PHONE: 'zto.phone',
   USER_ID: 'zto.userId',
   NOTIFICATIONS_ENABLED: 'zto.notificationsEnabled',
-  MOCK_PROFILE: 'zto.mockProfile',
-  MOCK_NOTIFICATIONS: 'zto.mockNotifications',
+  READ_NOTIFICATIONS: 'zto.readNotifications',
 } as const

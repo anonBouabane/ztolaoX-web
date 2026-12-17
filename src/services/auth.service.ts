@@ -1,4 +1,4 @@
-import { API_PATHS, MOCK_AUTH } from '@/constants/api'
+import { API_PATHS } from '@/constants/api'
 import { STORAGE_KEYS } from '@/constants/storage'
 import { toMediaUrl } from '@/utils/media-url'
 import { http } from '@/services/http/client'
@@ -12,40 +12,6 @@ import type {
 } from '@/types/domain'
 
 export const OTP_LENGTH = 6
-const MOCK_OTP = '123456'
-const wait = (ms = 700) => new Promise((resolve) => setTimeout(resolve, ms))
-
-// Dev-only fake backend (VITE_MOCK_AUTH=true)
-const mockAuth = {
-  async requestOtp(): Promise<void> {
-    await wait()
-  },
-  async verifyOtp(phone: string, otp: string): Promise<VerifyOtpResponse> {
-    await wait()
-    if (otp !== MOCK_OTP) throw new Error('invalid otp')
-    return { token: 'mock-token', isNewUser: phone.endsWith('0') }
-  },
-  async updateProfile(values: ProfileFormValues): Promise<void> {
-    await wait()
-    const { avatar: _avatar, ...fields } = values
-    const name = `${fields.firstName} ${fields.lastName}`.trim()
-    try {
-      localStorage.setItem(STORAGE_KEYS.MOCK_PROFILE, JSON.stringify({ ...fields, ...(name && { name }) }))
-    } catch {
-      /* storage unavailable */
-    }
-  },
-  getProfile(): UserProfile {
-    const base: UserProfile = { id: 'mock', name: 'ລູກຄ້າ ZTO', customerCode: 'ZTO0001' }
-    try {
-      const raw = localStorage.getItem(STORAGE_KEYS.MOCK_PROFILE)
-      return raw ? { ...base, ...(JSON.parse(raw) as Partial<UserProfile>) } : base
-    } catch {
-      return base
-    }
-  },
-}
-
 function readStored(key: string): string | null {
   try {
     return localStorage.getItem(key)
@@ -65,13 +31,11 @@ function writeStored(key: string, value: string | null) {
 
 export const authService = {
   requestOtp: async (phone: string): Promise<void> => {
-    if (MOCK_AUTH) return mockAuth.requestOtp()
     await http.post(API_PATHS.AUTH.OTP_REQUEST, { phone_number: phone })
   },
 
   /** The OTP is sent as the login password. */
   verifyOtp: async (phone: string, otp: string): Promise<VerifyOtpResponse> => {
-    if (MOCK_AUTH) return mockAuth.verifyOtp(phone, otp)
     const res = await http.post<LoginResponse>(API_PATHS.AUTH.LOGIN, { phone_number: phone, user_password: otp })
     if (!res.accessToken) throw new Error('Login response has no accessToken')
     writeStored(STORAGE_KEYS.PHONE, phone)
@@ -80,7 +44,6 @@ export const authService = {
   },
 
   updateProfile: async (values: ProfileFormValues): Promise<void> => {
-    if (MOCK_AUTH) return mockAuth.updateProfile(values)
     // The API has no village/district/province yet: only name and avatar are saved.
     const userId = readStored(STORAGE_KEYS.USER_ID)
     if (!userId) throw new Error('No logged-in user')
@@ -109,7 +72,6 @@ export const authService = {
   },
 
   getProfile: async (): Promise<UserProfile> => {
-    if (MOCK_AUTH) return mockAuth.getProfile()
     const userId = readStored(STORAGE_KEYS.USER_ID)
     const { data } = await http.post<ApiEnvelope<UserProfileResponse>>(API_PATHS.USER.PROFILE, {
       user_id: userId ? Number(userId) : undefined,

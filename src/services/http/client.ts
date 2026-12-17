@@ -4,7 +4,7 @@ import { HTTP_STATUS } from '@/constants/http'
 import { toApiError } from '@/services/http/api-error'
 import { tokenStorage } from '@/utils/token-storage'
 
-export const httpClient = axios.create({
+const httpClient = axios.create({
   baseURL: API_BASE_URL,
   timeout: API_TIMEOUT,
   headers: {

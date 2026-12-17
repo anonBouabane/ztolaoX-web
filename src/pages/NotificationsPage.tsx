@@ -1,4 +1,4 @@
-import { BellOff, CheckCheck, Gift, Package, ShoppingBag, Sparkles, type LucideIcon } from 'lucide-react'
+import { Bell, BellOff, CheckCheck } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { Skeleton } from '@/components/common/Skeleton'
@@ -7,16 +7,10 @@ import { Screen } from '@/components/layout/Screen'
 import { ROUTES } from '@/constants/routes'
 import { useI18n } from '@/i18n'
 import { notificationService } from '@/services/notification.service'
-import type { AppNotification, NotificationType } from '@/types/domain'
+import type { AppNotification } from '@/types/domain'
 import { formatRelativeTime } from '@/utils/format-time'
+import { openLink } from '@/utils/open-link'
 import { tokenStorage } from '@/utils/token-storage'
-
-const TYPE_ICONS: Record<NotificationType, LucideIcon> = {
-  order: ShoppingBag,
-  shipping: Package,
-  promo: Gift,
-  system: Sparkles,
-}
 
 type Status = 'loading' | 'ready' | 'error'
 
@@ -47,15 +41,17 @@ export function NotificationsPage() {
   const markRead = (item: AppNotification) => {
     if (item.read) return
     setItems((prev) => prev.map((n) => (n.id === item.id ? { ...n, read: true } : n)))
-    notificationService.markRead(item.id).catch(() =>
-      setItems((prev) => prev.map((n) => (n.id === item.id ? { ...n, read: false } : n))),
-    )
+    notificationService.markRead(item.id)
+  }
+
+  const open = (item: AppNotification) => {
+    markRead(item)
+    if (item.deeplink) openLink(item.deeplink)
   }
 
   const markAll = () => {
-    const snapshot = items
     setItems((prev) => prev.map((n) => ({ ...n, read: true })))
-    notificationService.markAllRead().catch(() => setItems(snapshot))
+    notificationService.markAllRead(items.map((n) => n.id))
   }
 
   const header = (
@@ -104,12 +100,11 @@ export function NotificationsPage() {
       ) : (
         <ul className="flex flex-col gap-3">
           {items.map((item) => {
-            const Icon = TYPE_ICONS[item.type ?? 'system']
             return (
               <li key={item.id}>
                 <button
                   type="button"
-                  onClick={() => markRead(item)}
+                  onClick={() => open(item)}
                   className={`flex w-full items-start gap-3 rounded-2xl border p-4 text-left shadow-card transition-transform active:scale-[0.98] ${
                     item.read ? 'border-white bg-white/95' : 'border-brand-100 bg-brand-50'
                   }`}
@@ -119,7 +114,7 @@ export function NotificationsPage() {
                       item.read ? 'bg-brand-50 text-brand-500' : 'bg-linear-to-br from-[#5ab4ff] to-brand-600 text-white'
                     }`}
                   >
-                    <Icon className="size-5" />
+                    <Bell className="size-5" />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="flex items-start justify-between gap-2">

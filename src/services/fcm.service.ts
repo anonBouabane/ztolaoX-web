@@ -13,7 +13,7 @@ interface FcmPayload {
 }
 
 /** What the app tells us about itself (real version, OS notification permission). */
-export interface AppStatus {
+interface AppStatus {
   version: string
   notifGranted: boolean
 }

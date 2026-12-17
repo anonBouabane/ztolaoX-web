@@ -1,5 +1,3 @@
-import type { PaginationParams } from '@/types/api'
-
 export interface UserProfile {
   id: string
   name: string
@@ -13,53 +11,10 @@ export interface UserProfile {
   province?: string
 }
 
-export interface CountResponse {
-  count: number
-}
-
-export interface Product {
-  id: string
-  name: string
-  price: number
-  imageUrl?: string
-}
-
-export interface ProductQuery extends PaginationParams {
-  keyword?: string
-}
-
-export interface Shipment {
-  id: string
-  trackingNumber: string
-  status: string
-}
-
-export interface FlightSearchParams {
-  from: string
-  to: string
-  departDate: string
-  passengers: number
-}
-
-export interface TrainStation {
-  id: string
-  name: string
-}
-
-export interface TrainSearchParams {
-  fromStationId: string
-  toStationId: string
-  departDate: string
-  passengers: number
-}
-
 export interface Promotion {
   id: string
   imageUrl?: string
   title?: string
-  description?: string
-  badge?: string
-  linkUrl?: string
 }
 
 export interface VerifyOtpResponse {
@@ -77,8 +32,6 @@ export interface ProfileFormValues {
   avatar?: File | null
 }
 
-export type NotificationType = 'order' | 'shipping' | 'promo' | 'system'
-
 export interface AppNotification {
   id: string
   title: string
@@ -86,7 +39,24 @@ export interface AppNotification {
   /** ISO timestamp */
   createdAt: string
   read: boolean
-  type?: NotificationType
+  /** Optional link opened when the notification is tapped */
+  deeplink?: string | null
+}
+
+/** One row of GET /notification/history */
+interface NotificationHistoryItem {
+  noti_id: number
+  title: string
+  body: string
+  deeplink: string | null
+  target_type: string
+  /** 1 = sent */
+  send_status: number
+  date_send: string
+}
+
+export interface NotificationHistoryResponse {
+  history: NotificationHistoryItem[]
 }
 
 /** Envelope used by the ZTO backend */
@@ -123,7 +93,7 @@ export interface UserProfileResponse {
   address: string | null
 }
 
-export interface DeepLinkItem {
+interface DeepLinkItem {
   link_id: number
   link_name: string
   link_url: string | null
