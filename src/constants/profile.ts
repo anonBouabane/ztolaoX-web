@@ -1,6 +1,7 @@
 import { Bell, Languages, LogOut, ShieldCheck, UserRoundPen } from 'lucide-react'
 import { FacebookIcon, WhatsAppIcon } from '@/components/icons/BrandIcons'
 import { CONTACT_LINKS } from '@/constants/contact'
+import { PRIVACY_POLICY_URL } from '@/constants/links'
 import { ROUTES } from '@/constants/routes'
 import type { ProfileMenuGroup } from '@/types/profile'
 
@@ -30,6 +31,8 @@ export const PROFILE_MENU_GROUPS: ProfileMenuGroup[] = [
         labelKey: 'profile.privacy.label',
         descriptionKey: 'profile.privacy.desc',
         icon: ShieldCheck,
+        href: PRIVACY_POLICY_URL,
+        inApp: true,
       },
     ],
   },

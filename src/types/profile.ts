@@ -17,6 +17,8 @@ export interface ProfileMenuItem {
   toggle?: { checked: boolean; onChange: (checked: boolean) => void }
   path?: string
   href?: string
+  /** open `href` inside the app (same as the ZTO web card) instead of a new tab */
+  inApp?: boolean
 }
 
 export interface ProfileMenuGroup {

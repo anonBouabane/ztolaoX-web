@@ -8,7 +8,6 @@ import { ProfileCard } from '@/components/profile/ProfileCard'
 import { APP_INFO } from '@/constants/app'
 import { PROFILE_ACTIONS, PROFILE_MENU_GROUPS } from '@/constants/profile'
 import { ROUTES } from '@/constants/routes'
-import { useComingSoon } from '@/components/common/ComingSoonProvider'
 import { LanguageDialog } from '@/components/profile/LanguageDialog'
 import { useAppStatus } from '@/hooks/useAppStatus'
 import { useNotificationSetting } from '@/hooks/useNotificationSetting'
@@ -23,7 +22,6 @@ export function ProfilePage() {
   const [languageOpen, setLanguageOpen] = useState(false)
   const notification = useNotificationSetting()
   const appStatus = useAppStatus()
-  const showComingSoon = useComingSoon()
   const [profile, setProfile] = useState<UserProfile | null>(() =>
     tokenStorage.get() ? authService.getStoredProfile() : null,
   )
@@ -45,7 +43,6 @@ export function ProfilePage() {
 
   const handleSelect = async (key: string) => {
     if (key === PROFILE_ACTIONS.LANGUAGE) return setLanguageOpen(true)
-    if (key === PROFILE_ACTIONS.PRIVACY) return showComingSoon(t('profile.privacy.label'))
     if (key === PROFILE_ACTIONS.LOGOUT) {
       await authService.logout().catch(() => undefined)
       tokenStorage.clear()
