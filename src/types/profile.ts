@@ -1,0 +1,27 @@
+import type { ComponentType } from 'react'
+import type { TranslationKey } from '@/i18n/locales/lo'
+
+export type ProfileMenuTone = 'default' | 'danger' | 'whatsapp' | 'facebook'
+
+export interface ProfileMenuItem {
+  key: string
+  /** translated label; brand names use the plain `label` instead */
+  labelKey?: TranslationKey
+  label?: string
+  descriptionKey?: TranslationKey
+  icon: ComponentType<{ className?: string }>
+  tone?: ProfileMenuTone
+  value?: string
+  requiresAuth?: boolean
+  /** renders an on/off switch instead of a chevron */
+  toggle?: { checked: boolean; onChange: (checked: boolean) => void }
+  path?: string
+  href?: string
+}
+
+export interface ProfileMenuGroup {
+  key: string
+  titleKey: TranslationKey
+  items: ProfileMenuItem[]
+  requiresAuth?: boolean
+}

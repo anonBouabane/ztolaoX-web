@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Noto Sans Lao", "Noto Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-50: #eef6ff;
+  --color-brand-100: #d9ecfd;
+  --color-brand-500: #1a6dff;
+  --color-brand-600: #1560e6;
+  --color-brand-700: #0d4fc7;
+  --color-brand-900: #0f2a5c;
+
+  --color-zblue: #1677ff;
+  --color-navy: #071d3a;
+  --color-cyan-z: #09a9df;
+  --color-paper: #f4f7fb;
+  --color-line: #dce5ef;
+
+  --shadow-card: 0 8px 24px rgba(21, 96, 230, 0.08);
+  --shadow-edge: 0 1px 2px rgba(15, 42, 92, 0.08), 0 6px 16px rgba(21, 96, 230, 0.14);
+}
+
+:root {
+  --content-max-width: 56rem;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  overflow: hidden;
+  overscroll-behavior: none;
+  color: var(--color-brand-900);
+  background: #ffffff;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  /* no double-tap zoom; keeps taps instant */
+  touch-action: manipulation;
+}
+
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+button,
+a,
+[role='button'] {
+  -webkit-user-drag: none;
+  touch-action: manipulation;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+input,
+textarea {
+  user-select: text;
+}
+
+/* Light-blue corner + glass streaks, both confined to the top-right header area */
+.header-glow,
+.header-streaks {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(70%, 50rem);
+  height: calc(5rem + env(safe-area-inset-top));
+  z-index: -1;
+  pointer-events: none;
+}
+
+.header-glow {
+  background: linear-gradient(2deg, #ebeff2 0%, #bbe0f2 45%, #fafdff 100%);
+  mask-image: radial-gradient(100% 100% at 100% 0%, #000 35%, transparent 100%);
+}
+
+.header-streaks {
+  background: linear-gradient(
+    45deg,
+    transparent 50%,
+    rgba(255, 255, 255, 0.85) 50%,
+    rgba(255, 255, 255, 0.25) 59%,
+    transparent 62%,
+    rgba(255, 255, 255, 0.7) 62%,
+    rgba(255, 255, 255, 0.7) 64%,
+    transparent 69%,
+    
+    transparent 78%
+  );
+  mask-image: radial-gradient(100% 100% at 100% 0%, #000 35%, transparent 100%);
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0.5;
+    transform: translateY(30px);
+  }
+}
+
+@keyframes view-in {
+  from {
+    opacity: 0.25;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(8px);
+  }
+}
+
+/* Skeleton loading placeholder with a soft moving highlight */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: rgb(217 236 253 / 0.75);
+}
+
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.7), transparent);
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes skeleton-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after {
+    animation: none;
+  }
+}
