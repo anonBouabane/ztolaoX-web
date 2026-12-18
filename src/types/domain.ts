@@ -15,6 +15,7 @@ export interface Promotion {
   id: string
   imageUrl?: string
   title?: string
+  description?: string
 }
 
 export interface VerifyOtpResponse {
@@ -70,6 +71,7 @@ export interface ImageItem {
   picture_path: string
   picture_type_id: number
   picture_type_name: string
+  description: string | null
   /** 1 = active */
   status: number
   picture_url: string

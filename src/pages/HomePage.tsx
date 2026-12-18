@@ -25,7 +25,7 @@ const NEWS: { titleKey: TranslationKey; subKey: TranslationKey }[] = [
   { titleKey: 'home.news2Title', subKey: 'home.news2Sub' },
 ]
 
-type Selected = { title: string; image?: string } | null
+type Selected = { title: string; image?: string; description?: string } | null
 
 export function HomePage() {
   const navigate = useNavigate()
@@ -98,7 +98,7 @@ export function HomePage() {
                 <button
                   key={promo.id}
                   type="button"
-                  onClick={() => setSelected({ title: promo.title ?? t('home.latestPromo'), image: promo.imageUrl })}
+                  onClick={() => setSelected({ title: promo.title ?? t('home.latestPromo'), image: promo.imageUrl, description: promo.description })}
                   className="aspect-4/5 snap-start overflow-hidden rounded-[18px] border border-line bg-white shadow-[0_18px_45px_rgba(7,29,58,0.11)]"
                 >
                   <img src={promo.imageUrl} alt={promo.title ?? t('home.latestPromo')} className="size-full object-cover" />
@@ -134,7 +134,7 @@ export function HomePage() {
         <ImageModal
           title={selected.title}
           image={selected.image}
-          description={selected.image ? undefined : t('home.newsDetail')}
+          description={selected.image ? selected.description : t('home.newsDetail')}
           confirmLabel={selected.image ? undefined : t('home.newsView')}
           closeLabel={t('common.close')}
           onConfirm={() => {

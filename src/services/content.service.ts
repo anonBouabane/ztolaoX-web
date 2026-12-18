@@ -25,5 +25,6 @@ export const contentService = {
     (await fetchImages(API_PATHS.CONTENT.PROMOTIONS)).map((img) => ({
       id: img.picture_path,
       imageUrl: toMediaUrl(img.picture_url),
+      description: img.description?.trim() || undefined,
     })),
 }
