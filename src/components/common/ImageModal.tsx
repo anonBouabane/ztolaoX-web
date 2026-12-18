@@ -19,16 +19,16 @@ export function ImageModal({ title, image, description, confirmLabel, closeLabel
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-[rgba(4,18,40,0.55)] p-3.5 backdrop-blur-[5px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(4,18,40,0.55)] p-3.5 pt-[max(0.875rem,env(safe-area-inset-top))] pb-[max(0.875rem,env(safe-area-inset-bottom))] backdrop-blur-[5px]"
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
       <section
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className="w-full max-w-md animate-[sheet-in_0.22s_ease-out] rounded-[22px] bg-white p-3.5 shadow-[0_30px_70px_rgba(4,18,40,0.36)]"
+        className="max-h-full w-full max-w-md animate-[sheet-in_0.22s_ease-out] overflow-y-auto rounded-[22px] bg-white p-3.5 shadow-[0_30px_70px_rgba(4,18,40,0.36)]"
       >
-        {image && <img src={image} alt={title} className="max-h-[68vh] w-full rounded-2xl bg-[#edf3f8] object-contain" />}
+        {image && <img src={image} alt={title} className="max-h-[60vh] w-full rounded-2xl bg-[#edf3f8] object-contain" />}
         <h2 className="mx-1 mt-2.5 mb-3 text-[17px] font-bold">{title}</h2>
         {description && <p className="mx-1 mb-4 text-sm leading-relaxed text-slate-500">{description}</p>}
         <div className={confirmLabel ? 'grid grid-cols-[1fr_1.35fr] gap-2' : ''}>
