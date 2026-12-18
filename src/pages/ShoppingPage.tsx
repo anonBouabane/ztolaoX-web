@@ -17,7 +17,7 @@ export function ShoppingPage() {
   const { t } = useI18n()
   const showComingSoon = useComingSoon()
   const { opening, onClick: onExternalClick } = useExternalLink()
-  const links = useRemoteList(contentService.getDeepLinks)
+  const links = useRemoteList(contentService.getDeepLinks, 'deeplinks')
   const pddLink = links.items.find((link) => link.id === DEEPLINK_IDS.PINDUODUO)
 
   return (

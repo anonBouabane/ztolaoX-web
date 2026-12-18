@@ -6,24 +6,31 @@ interface RemoteImageProps {
   className?: string
 }
 
+/** Images already shown once in this session: they skip the shimmer/fade when a screen is re-opened. */
+const loadedSources = new Set<string>()
+
 /** Image with shimmer while loading; renders nothing (parent gradient shows) on error/missing src. */
 export function RemoteImage({ src, alt = '', className = '' }: RemoteImageProps) {
-  const [status, setStatus] = useState<'loading' | 'loaded' | 'error'>('loading')
+  const [, rerender] = useState(0)
+  const [failedSrc, setFailedSrc] = useState<string>()
 
-  if (!src || status === 'error') return null
+  if (!src || failedSrc === src) return null
+  const loaded = loadedSources.has(src)
 
   return (
     <>
-      {status === 'loading' && <span className="skeleton absolute inset-0" />}
+      {!loaded && <span className="skeleton absolute inset-0" />}
       <img
         src={src}
         alt={alt}
         draggable={false}
-        loading="lazy"
-        onLoad={() => setStatus('loaded')}
-        onError={() => setStatus('error')}
+        onLoad={() => {
+          loadedSources.add(src)
+          rerender((n) => n + 1)
+        }}
+        onError={() => setFailedSrc(src)}
         className={`absolute inset-0 size-full object-cover transition-opacity duration-500 ${
-          status === 'loaded' ? 'opacity-100' : 'opacity-0'
+          loaded ? 'opacity-100' : 'opacity-0'
         } ${className}`}
       />
     </>

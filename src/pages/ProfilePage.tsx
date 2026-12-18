@@ -22,18 +22,20 @@ export function ProfilePage() {
   const [languageOpen, setLanguageOpen] = useState(false)
   const notification = useNotificationSetting()
   const appStatus = useAppStatus()
+  const [cachedProfile] = useState(() => (tokenStorage.get() ? authService.getCachedProfile() : undefined))
   const [profile, setProfile] = useState<UserProfile | null>(() =>
-    tokenStorage.get() ? authService.getStoredProfile() : null,
+    tokenStorage.get() ? (cachedProfile ?? authService.getStoredProfile()) : null,
   )
 
-  const [profileLoading, setProfileLoading] = useState(() => tokenStorage.get() !== null)
+  // with a cached profile there is nothing to wait for: it refreshes quietly in the background
+  const [profileLoading, setProfileLoading] = useState(() => tokenStorage.get() !== null && !cachedProfile)
 
   useEffect(() => {
     if (!tokenStorage.get()) return
     let active = true
     authService
       .getProfile()
-      .then((p) => active && setProfile(p))
+      .then((p) => active && setProfile((prev) => (JSON.stringify(prev) === JSON.stringify(p) ? prev : p)))
       .catch(() => undefined)
       .finally(() => active && setProfileLoading(false))
     return () => {

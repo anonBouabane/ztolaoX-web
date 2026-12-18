@@ -1,6 +1,7 @@
 import { API_PATHS } from '@/constants/api'
 import { STORAGE_KEYS } from '@/constants/storage'
 import { toMediaUrl } from '@/utils/media-url'
+import { readCache, removeCache, writeCache } from '@/utils/swr-cache'
 import { http } from '@/services/http/client'
 import type {
   ApiEnvelope,
@@ -12,6 +13,8 @@ import type {
 } from '@/types/domain'
 
 export const OTP_LENGTH = 6
+const profileCacheKey = () => `profile.${readStored(STORAGE_KEYS.USER_ID) ?? ''}`
+
 function readStored(key: string): string | null {
   try {
     return localStorage.getItem(key)
@@ -47,6 +50,7 @@ export const authService = {
     // The API has no village/district/province yet: only name and avatar are saved.
     const userId = readStored(STORAGE_KEYS.USER_ID)
     if (!userId) throw new Error('No logged-in user')
+    removeCache(profileCacheKey()) // changed below: don't show the old one again
     if (values.firstName.trim() || values.lastName.trim()) {
       await http.put(API_PATHS.USER.UPDATE_PROFILE, {
         user_id: userId,
@@ -79,7 +83,7 @@ export const authService = {
     const phone = readStored(STORAGE_KEYS.PHONE) ?? undefined
     const firstName = data.first_name ?? ''
     const lastName = data.last_name ?? ''
-    return {
+    const profile: UserProfile = {
       id: userId ?? '',
       name: `${firstName} ${lastName}`.trim() || (phone ? `+856 ${phone}` : ''),
       firstName,
@@ -87,9 +91,15 @@ export const authService = {
       phone,
       avatarUrl: data.picture_url ? toMediaUrl(data.picture_url) : undefined,
     }
+    writeCache(profileCacheKey(), profile)
+    return profile
   },
 
+  /** Last profile received from the API for this user (shown instantly while a fresh one loads). */
+  getCachedProfile: (): UserProfile | undefined => readCache<UserProfile>(profileCacheKey()),
+
   logout: async (): Promise<void> => {
+    removeCache(profileCacheKey())
     writeStored(STORAGE_KEYS.PHONE, null)
     writeStored(STORAGE_KEYS.USER_ID, null)
     // no logout endpoint yet: signing out only clears the local session

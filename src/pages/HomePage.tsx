@@ -33,8 +33,8 @@ export function HomePage() {
   const showComingSoon = useComingSoon()
   const [selected, setSelected] = useState<Selected>(null)
   const unreadCount = useUnreadNotifications()
-  const promotions = useRemoteList(contentService.getPromotions)
-  const links = useRemoteList(contentService.getDeepLinks)
+  const promotions = useRemoteList(contentService.getPromotions, 'promotions')
+  const links = useRemoteList(contentService.getDeepLinks, 'deeplinks')
   const pddLink = links.items.find((link) => link.id === DEEPLINK_IDS.PINDUODUO)
   const ztoLink = links.items.find((link) => link.id === DEEPLINK_IDS.ZTO)
 
