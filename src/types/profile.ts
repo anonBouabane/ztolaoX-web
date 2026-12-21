@@ -19,6 +19,8 @@ export interface ProfileMenuItem {
   href?: string
   /** open `href` inside the app (same as the ZTO web card) instead of a new tab */
   inApp?: boolean
+  /** hand `href` to the phone (Facebook app, browser...) instead of opening it in the WebView */
+  external?: boolean
 }
 
 export interface ProfileMenuGroup {

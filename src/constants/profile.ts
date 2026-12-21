@@ -63,6 +63,7 @@ export const PROFILE_MENU_GROUPS: ProfileMenuGroup[] = [
         icon: FacebookIcon,
         tone: 'facebook',
         href: CONTACT_LINKS.FACEBOOK,
+        external: true,
       },
     ],
   },

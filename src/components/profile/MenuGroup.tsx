@@ -2,7 +2,7 @@ import { ChevronRight } from 'lucide-react'
 import { Link } from 'react-router'
 import { useI18n } from '@/i18n'
 import type { ProfileMenuGroup, ProfileMenuItem, ProfileMenuTone } from '@/types/profile'
-import { handleLinkClick } from '@/utils/open-link'
+import { handleExternalClick, handleLinkClick } from '@/utils/open-link'
 
 interface MenuGroupProps {
   group: ProfileMenuGroup
@@ -85,7 +85,11 @@ export function MenuGroup({ group, onSelect }: MenuGroupProps) {
             ) : item.href ? (
               <a
                 href={item.href}
-                {...(item.inApp ? { onClick: handleLinkClick } : { target: '_blank', rel: 'noopener noreferrer' })}
+                {...(item.inApp
+                  ? { onClick: handleLinkClick }
+                  : item.external
+                    ? { onClick: handleExternalClick }
+                    : { target: '_blank', rel: 'noopener noreferrer' })}
                 className={rowClassName}
               >
                 <MenuRowContent item={item} />

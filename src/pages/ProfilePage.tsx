@@ -9,7 +9,10 @@ import { APP_INFO } from '@/constants/app'
 import { PROFILE_ACTIONS, PROFILE_MENU_GROUPS } from '@/constants/profile'
 import { ROUTES } from '@/constants/routes'
 import { LanguageDialog } from '@/components/profile/LanguageDialog'
+import { FACEBOOK_LINK_NAME } from '@/constants/links'
 import { useAppStatus } from '@/hooks/useAppStatus'
+import { useRemoteList } from '@/hooks/useRemoteList'
+import { contentService } from '@/services/content.service'
 import { useNotificationSetting } from '@/hooks/useNotificationSetting'
 import { LANGUAGES, useI18n } from '@/i18n'
 import { authService } from '@/services/auth.service'
@@ -22,6 +25,8 @@ export function ProfilePage() {
   const [languageOpen, setLanguageOpen] = useState(false)
   const notification = useNotificationSetting()
   const appStatus = useAppStatus()
+  const links = useRemoteList(contentService.getDeepLinks, 'deeplinks')
+  const facebookUrl = links.items.find((l) => l.name.toLowerCase() === FACEBOOK_LINK_NAME)?.url
   const [cachedProfile] = useState(() => (tokenStorage.get() ? authService.getCachedProfile() : undefined))
   const [profile, setProfile] = useState<UserProfile | null>(() =>
     tokenStorage.get() ? (cachedProfile ?? authService.getStoredProfile()) : null,
@@ -69,6 +74,7 @@ export function ProfilePage() {
             toggle: { checked: notification.enabled, onChange: notification.setEnabled },
           }
         }
+        if (item.key === 'facebook' && facebookUrl) return { ...item, href: facebookUrl }
         return item
       }),
   }))

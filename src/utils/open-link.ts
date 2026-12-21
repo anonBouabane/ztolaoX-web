@@ -28,6 +28,11 @@ export function handleLinkClick(e: MouseEvent<HTMLAnchorElement>) {
   openLink(e.currentTarget.href)
 }
 
+export function handleExternalClick(e: MouseEvent<HTMLAnchorElement>) {
+  e.preventDefault()
+  openExternal(e.currentTarget.href)
+}
+
 /** Open a link outside the app (system browser / the target's own app). */
 export function openExternal(url: string) {
   if (window.ZtoApp) window.ZtoApp.postMessage(url)
