@@ -1,6 +1,5 @@
 import { Bell, Languages, LogOut, ShieldCheck, UserRoundPen } from 'lucide-react'
 import { FacebookIcon, WhatsAppIcon } from '@/components/icons/BrandIcons'
-import { CONTACT_LINKS } from '@/constants/contact'
 import { PRIVACY_POLICY_URL } from '@/constants/links'
 import { ROUTES } from '@/constants/routes'
 import type { ProfileMenuGroup } from '@/types/profile'
@@ -54,7 +53,8 @@ export const PROFILE_MENU_GROUPS: ProfileMenuGroup[] = [
         descriptionKey: 'profile.whatsapp.desc',
         icon: WhatsAppIcon,
         tone: 'whatsapp',
-        href: CONTACT_LINKS.WHATSAPP,
+        // href comes from the contact API (see ProfilePage)
+        external: true,
       },
       {
         key: 'facebook',
@@ -62,7 +62,7 @@ export const PROFILE_MENU_GROUPS: ProfileMenuGroup[] = [
         descriptionKey: 'profile.facebook.desc',
         icon: FacebookIcon,
         tone: 'facebook',
-        href: CONTACT_LINKS.FACEBOOK,
+        // href comes from the contact API (see ProfilePage)
         external: true,
       },
     ],

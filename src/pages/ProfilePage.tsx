@@ -9,7 +9,7 @@ import { APP_INFO } from '@/constants/app'
 import { PROFILE_ACTIONS, PROFILE_MENU_GROUPS } from '@/constants/profile'
 import { ROUTES } from '@/constants/routes'
 import { LanguageDialog } from '@/components/profile/LanguageDialog'
-import { FACEBOOK_LINK_NAME } from '@/constants/links'
+import { CONTACT_ITEM_KEYS } from '@/constants/links'
 import { useAppStatus } from '@/hooks/useAppStatus'
 import { useRemoteList } from '@/hooks/useRemoteList'
 import { contentService } from '@/services/content.service'
@@ -25,8 +25,7 @@ export function ProfilePage() {
   const [languageOpen, setLanguageOpen] = useState(false)
   const notification = useNotificationSetting()
   const appStatus = useAppStatus()
-  const links = useRemoteList(contentService.getDeepLinks, 'deeplinks')
-  const facebookUrl = links.items.find((l) => l.name.toLowerCase() === FACEBOOK_LINK_NAME)?.url
+  const contacts = useRemoteList(contentService.getContacts, 'contacts')
   const [cachedProfile] = useState(() => (tokenStorage.get() ? authService.getCachedProfile() : undefined))
   const [profile, setProfile] = useState<UserProfile | null>(() =>
     tokenStorage.get() ? (cachedProfile ?? authService.getStoredProfile()) : null,
@@ -58,11 +57,15 @@ export function ProfilePage() {
   }
 
   const isLoggedIn = profile !== null
+  const isContactKey = (key: string) => (CONTACT_ITEM_KEYS as readonly string[]).includes(key)
+  const contactUrl = (key: string) => contacts.items.find((c) => c.name === key)?.url
   const languageLabel = LANGUAGES.find((l) => l.code === language)?.label
   const groups = PROFILE_MENU_GROUPS.filter((group) => !group.requiresAuth || isLoggedIn).map((group) => ({
     ...group,
     items: group.items
       .filter((item) => !item.requiresAuth || isLoggedIn)
+      // contact rows only show when the API has a link for them
+      .filter((item) => !isContactKey(item.key) || contactUrl(item.key))
       .map((item) => {
         if (item.key === PROFILE_ACTIONS.LANGUAGE) return { ...item, value: languageLabel }
         if (item.key === PROFILE_ACTIONS.NOTIFICATIONS) {
@@ -74,10 +77,10 @@ export function ProfilePage() {
             toggle: { checked: notification.enabled, onChange: notification.setEnabled },
           }
         }
-        if (item.key === 'facebook' && facebookUrl) return { ...item, href: facebookUrl }
+        if (isContactKey(item.key)) return { ...item, href: contactUrl(item.key) }
         return item
       }),
-  }))
+  })).filter((group) => group.items.length > 0)
 
   const header = (
     <PageHeader

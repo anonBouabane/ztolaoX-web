@@ -3,7 +3,7 @@ export const DEEPLINK_IDS = {
   ZTO: '7',
 } as const
 
-/** `link_name` of the Facebook entry in the deeplink API (when the backend adds one) */
-export const FACEBOOK_LINK_NAME = 'facebook'
+/** Profile menu keys that are filled from the contact API (`conctact_name`) */
+export const CONTACT_ITEM_KEYS = ['whatsapp', 'facebook'] as const
 
 export const PRIVACY_POLICY_URL = 'https://ztolaox.la/zto_lao/'

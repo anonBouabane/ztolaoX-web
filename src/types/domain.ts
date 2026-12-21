@@ -117,3 +117,24 @@ export interface HomeLink {
   url: string | null
   iconUrl: string
 }
+
+/** One row of /masterdata/getAll/contact (field names are spelled "conctact" by the backend) */
+export interface ContactItemDto {
+  conctact_id: number
+  conctact_name: string
+  conctact_icon_name?: string
+  conctact_type_id?: number
+  contact_link: string | null
+}
+
+export interface ContactsResponse {
+  status: number
+  data: ContactItemDto[]
+}
+
+export interface ContactLink {
+  id: string
+  /** lower-case channel name, e.g. "facebook", "whatsapp" */
+  name: string
+  url: string
+}

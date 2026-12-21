@@ -18,6 +18,7 @@ export const API_PATHS = {
   },
   CONTENT: {
     DEEPLINKS: '/masterdata/getAll/deeplink',
+    CONTACTS: '/masterdata/getAll/contact',
     PROMOTIONS: '/masterdata/showAll/img/promotion',
   },
 } as const
@@ -27,4 +28,5 @@ export const PUBLIC_API_PATHS: readonly string[] = [
   API_PATHS.AUTH.LOGIN,
   API_PATHS.CONTENT.PROMOTIONS,
   API_PATHS.CONTENT.DEEPLINKS,
+  API_PATHS.CONTENT.CONTACTS,
 ]
