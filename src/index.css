@@ -76,7 +76,7 @@ textarea {
   top: 0;
   right: 0;
   width: min(70%, 50rem);
-  height: calc(5rem + env(safe-area-inset-top));
+  height: calc(5rem + max(env(safe-area-inset-top),var(--zto-safe-top,0px)));
   z-index: -1;
   pointer-events: none;
 }

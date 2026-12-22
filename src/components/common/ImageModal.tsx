@@ -19,7 +19,7 @@ export function ImageModal({ title, image, description, confirmLabel, closeLabel
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(4,18,40,0.55)] p-3.5 pt-[max(0.875rem,env(safe-area-inset-top))] pb-[max(0.875rem,env(safe-area-inset-bottom))] backdrop-blur-[5px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(4,18,40,0.55)] p-3.5 pt-[max(0.875rem,max(env(safe-area-inset-top),var(--zto-safe-top,0px)))] pb-[max(0.875rem,max(env(safe-area-inset-bottom),var(--zto-safe-bottom,0px)))] backdrop-blur-[5px]"
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
       <section

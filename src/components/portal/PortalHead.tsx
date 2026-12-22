@@ -9,7 +9,7 @@ interface PortalHeadProps {
 
 export function PortalHead({ kicker, title, lead }: PortalHeadProps) {
   return (
-    <header className="relative overflow-hidden bg-linear-to-br from-navy via-[#075da7] to-cyan-z pt-[env(safe-area-inset-top)] text-white">
+    <header className="relative overflow-hidden bg-linear-to-br from-navy via-[#075da7] to-cyan-z pt-[max(env(safe-area-inset-top),var(--zto-safe-top,0px))] text-white">
       <div className="pointer-events-none absolute -top-26 -right-28 size-55 rounded-full border-38 border-white/5" />
       <div className="relative mx-auto w-full max-w-xl px-4.5 pt-6 pb-6.5">
         <img src={ASSETS.LOGO_WHITE_SRC} alt={APP_INFO.NAME} className="h-11 w-31.5 object-contain object-left brightness-0 invert" />

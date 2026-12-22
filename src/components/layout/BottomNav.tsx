@@ -29,7 +29,7 @@ export function BottomNav() {
   return (
     <nav
       aria-label={t('nav.mainAria')}
-      className="relative z-10 shrink-0 bg-zblue pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_rgba(22,119,255,0.22)]"
+      className="relative z-10 shrink-0 bg-zblue pb-[max(env(safe-area-inset-bottom),var(--zto-safe-bottom,0px))] shadow-[0_-8px_24px_rgba(22,119,255,0.22)]"
     >
       <ul className="mx-auto grid h-19.5 max-w-xl grid-cols-5 px-1.5">
         {NAV_ITEMS.map(({ labelKey, path, icon: Icon, comingSoonKey, end }) => (

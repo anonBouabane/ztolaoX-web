@@ -12,7 +12,7 @@ export function BrandHeader({ notificationCount = 0, onNotificationClick }: Bran
   const { t } = useI18n()
 
   return (
-    <header className="relative z-3 bg-zblue pt-[env(safe-area-inset-top)] shadow-[0_9px_24px_rgba(22,119,255,0.22)]">
+    <header className="relative z-3 bg-zblue pt-[max(env(safe-area-inset-top),var(--zto-safe-top,0px))] shadow-[0_9px_24px_rgba(22,119,255,0.22)]">
       <div className="mx-auto flex min-h-20 w-full max-w-xl items-center justify-between px-4.5 py-3.5">
         <img src={ASSETS.LOGO_WHITE_SRC} alt={APP_INFO.NAME} className="h-11 w-31 object-contain object-left brightness-0 invert" />
         <button
