@@ -1,7 +1,4 @@
-/**
- * Tiny stale-while-revalidate store: the last API answer is kept in memory and in localStorage,
- * so a screen can show it instantly and refresh it quietly in the background.
- */
+
 const PREFIX = 'zto.cache.'
 const memory = new Map<string, unknown>()
 

@@ -6,10 +6,8 @@ interface RemoteImageProps {
   className?: string
 }
 
-/** Images already shown once in this session: they skip the shimmer/fade when a screen is re-opened. */
 const loadedSources = new Set<string>()
 
-/** Image with shimmer while loading; renders nothing (parent gradient shows) on error/missing src. */
 export function RemoteImage({ src, alt = '', className = '' }: RemoteImageProps) {
   const [, rerender] = useState(0)
   const [failedSrc, setFailedSrc] = useState<string>()

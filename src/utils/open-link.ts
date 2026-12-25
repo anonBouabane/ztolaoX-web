@@ -1,12 +1,4 @@
 import type { MouseEvent } from 'react'
-
-/**
- * Open an external link so it stays inside the Flutter app.
- * - If Flutter exposes the optional `ZtoOpenUrl` channel, hand the URL over
- *   (lets the app push its own in-app WebView page).
- * - Otherwise navigate the current WebView (target="_blank" is blocked/leaves the app).
- * - In a normal browser, keep the default new-tab behaviour.
- */
 declare global {
   interface Window {
     ZtoOpenUrl?: { postMessage: (message: string) => void }

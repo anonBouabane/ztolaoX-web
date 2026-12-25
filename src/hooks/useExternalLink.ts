@@ -3,7 +3,6 @@ import { openExternal } from '@/utils/open-link'
 
 const LOADING_MS = 2000
 
-/** Click handler for links that leave the app: shows a short "opening…" state while the other app/browser starts. */
 export function useExternalLink() {
   const [opening, setOpening] = useState(false)
   const timer = useRef<number>(0)

@@ -57,7 +57,7 @@ export function HomePage() {
     <>
       <BrandHeader notificationCount={unreadCount} onNotificationClick={() => navigate(ROUTES.NOTIFICATIONS)} />
       <TabScreen>
-        <div className="mx-auto w-full max-w-xl px-4 pt-3.5 pb-7">
+        <div className="mx-auto w-full max-w-(--content-max-width) px-4 md:px-8 pt-3.5 pb-7">
           <HeroBanner imageUrl={pddLink?.iconUrl} href={pddLink?.url} loading={links.loading} />
 
           <section className="mt-6">
@@ -79,7 +79,7 @@ export function HomePage() {
                 {t('home.viewAll')}
               </button>
             </div>
-            <div className="no-scrollbar grid auto-cols-[78%] grid-flow-col snap-x snap-mandatory gap-3 overflow-x-auto px-0.5 pb-2.5">
+            <div className="no-scrollbar grid auto-cols-[78%] md:auto-cols-[40%] grid-flow-col snap-x snap-mandatory gap-3 overflow-x-auto px-0.5 pb-2.5">
               {promotions.loading &&
                 [0, 1].map((i) => <Skeleton key={i} className="aspect-4/5 rounded-[18px]" />)}
               {!promotions.loading &&

@@ -7,10 +7,6 @@ interface RemoteListState<T> {
   failed: boolean
 }
 
-/**
- * Loads a list. With a `cacheKey` the last result is shown immediately (no skeleton) and the
- * list is re-fetched in the background; the screen only updates if the data actually changed.
- */
 export function useRemoteList<T>(fetcher: () => Promise<T[]>, cacheKey?: string): RemoteListState<T> {
   const [state, setState] = useState<RemoteListState<T>>(() => {
     const cached = cacheKey ? readCache<T[]>(cacheKey) : undefined
@@ -30,8 +26,6 @@ export function useRemoteList<T>(fetcher: () => Promise<T[]>, cacheKey?: string)
     return () => {
       active = false
     }
-    // fetcher is a stable module-level function
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   return state

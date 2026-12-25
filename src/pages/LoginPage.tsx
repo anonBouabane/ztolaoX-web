@@ -13,7 +13,6 @@ import { tokenStorage } from '@/utils/token-storage'
 
 type Step = 'phone' | 'otp'
 
-/** One flow for both login and registration: the server tells us if the phone is new. */
 export function LoginPage() {
   const navigate = useNavigate()
   const { t } = useI18n()

@@ -1,8 +1,9 @@
-import { ArrowRight, ArrowUpRight, ShoppingBag } from 'lucide-react'
-import { useNavigate } from 'react-router'
+import { ArrowRight, ArrowUpRight } from 'lucide-react' // + ShoppingBag when the shop card is re-enabled
+// import { useNavigate } from 'react-router' // needed again when the cards navigate
+import { useComingSoon } from '@/components/common/ComingSoonProvider'
 import { PortalHead } from '@/components/portal/PortalHead'
 import { TabScreen } from '@/components/portal/TabScreen'
-import { ROUTES } from '@/constants/routes'
+// import { ROUTES } from '@/constants/routes'
 import { useI18n, type TranslationKey } from '@/i18n'
 
 interface HubCardProps {
@@ -41,14 +42,15 @@ function HubCard({ icon: Icon, title, desc, pills, className, onClick }: HubCard
 }
 
 export function ServicesPage() {
-  const navigate = useNavigate()
+  // const navigate = useNavigate()
+  const showComingSoon = useComingSoon()
   const { t } = useI18n()
   const pill = (key: TranslationKey) => t(key)
 
   return (
     <TabScreen>
       <PortalHead kicker="ALL SERVICES" title={t('svc.title')} lead={t('svc.lead')} />
-      <main className="mx-auto w-full max-w-xl px-4 pt-4.5 pb-7.5">
+      <main className="mx-auto w-full max-w-(--content-max-width) px-4 md:px-8 pt-4.5 pb-7.5">
         <div className="mx-px mt-1 mb-3 flex items-end justify-between">
           <h2 className="text-lg font-bold">{t('svc.choose')}</h2>
           <small className="text-[9px] font-bold text-slate-500">SERVICE HUB</small>
@@ -60,16 +62,16 @@ export function ServicesPage() {
             desc={t('svc.transportDesc')}
             pills={[pill('svc.pillIntl'), pill('svc.pillDomestic')]}
             className="bg-linear-to-br from-navy to-[#075da7]"
-            onClick={() => navigate(ROUTES.TRANSPORT)}
+            onClick={() => showComingSoon(t('svc.transport'))}
           />
-          <HubCard
+          {/* <HubCard
             icon={ShoppingBag}
             title={t('svc.shop')}
             desc={t('svc.shopDesc')}
             pills={['Pinduoduo', pill('svc.pillLao')]}
             className="bg-linear-to-br from-[#b51521] to-[#eb3945]"
             onClick={() => navigate(ROUTES.SHOP)}
-          />
+          /> */}
         </section>
       </main>
     </TabScreen>

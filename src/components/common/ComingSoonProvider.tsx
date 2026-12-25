@@ -7,7 +7,6 @@ type ShowComingSoon = (featureName?: string) => void
 
 const ComingSoonContext = createContext<ShowComingSoon | null>(null)
 
-/** One shared "coming soon" popup for every feature that isn't ready yet. */
 export function ComingSoonProvider({ children }: { children: ReactNode }) {
   const { t } = useI18n()
   const [open, setOpen] = useState(false)

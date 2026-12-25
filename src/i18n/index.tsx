@@ -44,7 +44,6 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     try {
       localStorage.setItem(STORAGE_KEYS.LANGUAGE, next)
     } catch {
-      /* storage unavailable */
     }
   }, [])
 

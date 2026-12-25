@@ -19,17 +19,9 @@ function writeBrowserPref(value: boolean) {
   try {
     localStorage.setItem(STORAGE_KEYS.NOTIFICATIONS_ENABLED, String(value))
   } catch {
-    /* storage unavailable */
   }
 }
-
-/**
- * On/off switch for notifications.
- * - Inside the app: the switch mirrors the phone's notification permission for this app.
- *   An app cannot change that permission itself, so tapping the switch (on or off) opens the
- *   app's notification settings; the switch updates when the user comes back.
- * - In a normal browser: uses the browser's Notification permission.
- */
+ 
 export function useNotificationSetting() {
   const app = useAppStatus()
   const inApp = typeof window !== 'undefined' && !!window.ZtoNotif

@@ -6,13 +6,11 @@ interface DialogProps {
   open: boolean
   title: string
   description?: string
-  /** shown above the title, which then becomes centered */
   icon?: ReactNode
   onClose: () => void
   children: ReactNode
 }
 
-/** Centered alert-style popup: backdrop tap and Escape close it. */
 export function Dialog({ open, title, description, icon, onClose, children }: DialogProps) {
   const { t } = useI18n()
 

@@ -9,9 +9,8 @@ import { initFcmBridge, requestFcmToken } from '@/services/fcm.service'
 export default function App() {
   useEffect(() => {
     initFcmBridge()
-    requestFcmToken() // already logged in from a previous session
+    requestFcmToken()  
 
-    // warm the cache so the login / OTP illustrations show instantly
     const preload = () => {
       for (const src of [ASSETS.AUTH_PHONE, ASSETS.AUTH_OTP]) new Image().src = src
     }

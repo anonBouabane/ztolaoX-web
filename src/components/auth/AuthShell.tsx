@@ -9,11 +9,8 @@ import { ROUTES } from '@/constants/routes'
 interface AuthShellProps {
   title: string
   subtitle: ReactNode
-  /** small gradient icon badge (used when no hero image is given) */
   icon?: ReactNode
-  /** wide transparent illustration shown on top */
   image?: { src: string }
-  /** Back to the previous step; when omitted the corner button closes to the home page */
   onBack?: () => void
   children: ReactNode
 }

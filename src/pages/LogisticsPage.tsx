@@ -12,7 +12,7 @@ export function LogisticsPage() {
   return (
     <TabScreen>
       <PortalHead kicker="ZTO LOGISTICS" title={t('tr.title')} lead={t('tr.lead')} />
-      <main className="mx-auto w-full max-w-xl px-4 pt-4.5 pb-7.5">
+      <main className="mx-auto w-full max-w-(--content-max-width) px-4 md:px-8 pt-4.5 pb-7.5">
         <div className="mx-px mt-1 mb-3 flex items-end justify-between">
           <h2 className="text-lg font-bold">{t('svc.choose')}</h2>
           <small className="text-[9px] font-bold text-slate-500">DELIVERY</small>

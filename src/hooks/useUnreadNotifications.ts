@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { notificationService } from '@/services/notification.service'
 import { tokenStorage } from '@/utils/token-storage'
 
-/** Number of unread notifications for the logged-in user (0 when logged out or on error). */
 export function useUnreadNotifications(): number {
   const [count, setCount] = useState(0)
 

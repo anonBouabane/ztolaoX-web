@@ -8,7 +8,6 @@ interface ImageViewerProps {
   onClose: () => void
 }
 
-/** Full-screen photo view: tap anywhere, the X button or Escape to close. */
 export function ImageViewer({ src, alt = '', onClose }: ImageViewerProps) {
   const { t } = useI18n()
 

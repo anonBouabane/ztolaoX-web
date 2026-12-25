@@ -31,7 +31,6 @@ export function ProfilePage() {
     tokenStorage.get() ? (cachedProfile ?? authService.getStoredProfile()) : null,
   )
 
-  // with a cached profile there is nothing to wait for: it refreshes quietly in the background
   const [profileLoading, setProfileLoading] = useState(() => tokenStorage.get() !== null && !cachedProfile)
 
   useEffect(() => {
@@ -64,7 +63,6 @@ export function ProfilePage() {
     ...group,
     items: group.items
       .filter((item) => !item.requiresAuth || isLoggedIn)
-      // contact rows only show when the API has a link for them
       .filter((item) => !isContactKey(item.key) || contactUrl(item.key))
       .map((item) => {
         if (item.key === PROFILE_ACTIONS.LANGUAGE) return { ...item, value: languageLabel }

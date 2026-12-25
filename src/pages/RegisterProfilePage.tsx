@@ -11,7 +11,6 @@ export function RegisterProfilePage() {
   const navigate = useNavigate()
   const { t } = useI18n()
 
-  // this page only makes sense right after OTP verification
   if (!tokenStorage.get()) return <Navigate to={ROUTES.LOGIN} replace />
 
   const goHome = () => navigate(ROUTES.HOME, { replace: true })
