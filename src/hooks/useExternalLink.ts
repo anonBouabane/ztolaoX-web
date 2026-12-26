@@ -9,13 +9,17 @@ export function useExternalLink() {
 
   useEffect(() => () => window.clearTimeout(timer.current), [])
 
-  const onClick = (e: MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault()
+  const open = (url: string) => {
     if (opening) return
     setOpening(true)
-    openExternal(e.currentTarget.href)
+    openExternal(url)
     timer.current = window.setTimeout(() => setOpening(false), LOADING_MS)
   }
 
-  return { opening, onClick }
+  const onClick = (e: MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault()
+    open(e.currentTarget.href)
+  }
+
+  return { opening, onClick, open }
 }

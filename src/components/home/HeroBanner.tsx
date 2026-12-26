@@ -17,10 +17,12 @@ const CTA_CLASS =
 export function HeroBanner({ imageUrl, href, loading }: HeroBannerProps) {
   const { t } = useI18n()
   const showComingSoon = useComingSoon()
-  const { opening, onClick } = useExternalLink()
+  const { opening, onClick, open } = useExternalLink()
 
   return (
-    <article className="relative aspect-3/4 max-h-[75svh] w-full overflow-hidden rounded-3xl bg-linear-to-br from-navy via-[#075da7] to-cyan-z shadow-[0_24px_52px_rgba(6,36,75,0.27)]">
+    <article
+      onClick={() => (href ? open(href) : showComingSoon('Pinduoduo'))}
+      className="cursor-pointer relative aspect-3/4 max-h-[75svh] w-full overflow-hidden rounded-3xl bg-linear-to-br from-navy via-[#075da7] to-cyan-z shadow-[0_24px_52px_rgba(6,36,75,0.27)]">
       {loading && <Skeleton className="absolute inset-0" />}
       <RemoteImage src={imageUrl} alt="Pinduoduo" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-b from-transparent to-[rgba(5,22,51,0.58)]" />
@@ -28,7 +30,10 @@ export function HeroBanner({ imageUrl, href, loading }: HeroBannerProps) {
         {href ? (
           <a
             href={href}
-            onClick={onClick}
+            onClick={(e) => {
+              e.stopPropagation()
+              onClick(e)
+            }}
             aria-label={t('home.heroAria')}
             aria-busy={opening}
             className={`${CTA_CLASS} ${opening ? 'pointer-events-none opacity-80' : ''}`}
@@ -37,7 +42,7 @@ export function HeroBanner({ imageUrl, href, loading }: HeroBannerProps) {
             {opening ? <Loader2 className="size-5.5 animate-spin" /> : <ArrowUpRight className="size-5.5" />}
           </a>
         ) : (
-          <button type="button" onClick={() => showComingSoon('Pinduoduo')} className={CTA_CLASS}>
+          <button type="button" onClick={(e) => { e.stopPropagation(); showComingSoon('Pinduoduo') }} className={CTA_CLASS}>
             {t('home.heroCta')}
             <ArrowUpRight className="size-5.5" />
           </button>
